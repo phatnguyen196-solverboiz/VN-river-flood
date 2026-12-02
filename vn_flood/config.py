@@ -49,7 +49,7 @@ RAIN_POINTS: dict[str, tuple[float, float]] = {
 BASINS: tuple[BasinSpec, ...] = (
     BasinSpec(
         basin_id="red_river",
-        label="Sông Hồng (Hà Nội)",
+        label="Red River (Hà Nội)",
         downstream_gauge="red_hanoi",
         upstream_gauges=("red_up_yenbai", "red_up_hoabinh"),
         local_rain="rain_hanoi",
@@ -57,7 +57,7 @@ BASINS: tuple[BasinSpec, ...] = (
     ),
     BasinSpec(
         basin_id="ca_river",
-        label="Sông Cả (Nghệ An)",
+        label="Cả River (Nghệ An)",
         downstream_gauge="ca_vinh",
         upstream_gauges=("ca_up_concuong",),
         local_rain="rain_vinh",
@@ -65,7 +65,7 @@ BASINS: tuple[BasinSpec, ...] = (
     ),
     BasinSpec(
         basin_id="mekong",
-        label="Sông Mê Kông (Tân Châu)",
+        label="Mekong River (Tân Châu)",
         downstream_gauge="mekong_tanchau",
         upstream_gauges=("mekong_kratie",),
         local_rain="rain_tanchau",

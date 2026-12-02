@@ -1,8 +1,8 @@
 # VN-river-flood
 
-Hệ thống dự báo lưu lượng dòng chảy theo không gian–thời gian (`+1d / +3d / +5d / +7d`), hiệu chỉnh bất định bằng **Split Conformalized Quantile Regression (CQR)** và cảnh báo sớm đỉnh lũ cực trị (`≥ Q90 / Q95`) cho 3 lưu vực sông trọng điểm tại Việt Nam: **Sông Hồng (Hà Nội)**, **Sông Cả (Nghệ An)** và **Sông Mê Kông (Tân Châu)**.
+A spatiotemporal river-discharge forecasting system (`+1d / +3d / +5d / +7d`) with **Split Conformalized Quantile Regression (CQR)** for uncertainty calibration and early warning for extreme flood peaks (`≥ Q90 / Q95`). It covers three key river basins in Vietnam: the **Red River (Hà Nội)**, the **Cả River (Nghệ An)**, and the **Mekong River (Tân Châu)**.
 
-Tầng thu thập dữ liệu sử dụng **[crawlkit](https://github.com/phatnguyen196-solverboiz/crawlkit)** kết nối Open-Meteo GloFAS (`flood-api`) và khí tượng lưu vực (`archive-api` / `forecast-api`), với toàn bộ tọa độ trạm được căn khớp trực tiếp vào ô lưới lòng sông chính (0.05°).
+The data collection layer uses **[crawlkit](https://github.com/phatnguyen196-solverboiz/crawlkit)** to connect to Open-Meteo GloFAS (`flood-api`) and basin weather data (`archive-api` / `forecast-api`). All gauge coordinates are snapped directly to the main river channel's grid cells (0.05°).
 
 ```mermaid
 flowchart LR
@@ -21,87 +21,87 @@ flowchart LR
 
 ---
 
-## Mạng lưới trạm thủy văn & lưu vực
+## Hydrological stations and basin network
 
-| Lưu vực | Trạm hạ lưu (mục tiêu) | Trạm dòng chảy thượng nguồn | Điểm mưa & bốc thoát hơi nước (ET₀) thượng nguồn |
+| Basin | Downstream gauge (target) | Upstream discharge gauges | Upstream rainfall and evapotranspiration (ET₀) sites |
 |---|---|---|---|
-| **Sông Hồng** | Hà Nội (`21.00, 105.80`) | Yên Bái (`21.65, 104.88`), Hòa Bình (`20.87, 105.28`) | Lào Cai, Sơn La, Hà Giang |
-| **Sông Cả (Lam)** | Vinh (`18.62, 105.68`) | Con Cuông (`18.99, 104.93`) | Tương Dương, Xiangkhouang (Lào) |
-| **Sông Mê Kông** | Tân Châu (`10.75, 105.29`) | Kratie (`12.43, 105.97`, Campuchia) | Stung Treng, Pakse |
+| **Red River** | Hà Nội (`21.00, 105.80`) | Yên Bái (`21.65, 104.88`), Hòa Bình (`20.87, 105.28`) | Lào Cai, Sơn La, Hà Giang |
+| **Cả (Lam) River** | Vinh (`18.62, 105.68`) | Con Cuông (`18.99, 104.93`) | Tương Dương, Xiangkhouang (Laos) |
+| **Mekong River** | Tân Châu (`10.75, 105.29`) | Kratie (`12.43, 105.97`, Cambodia) | Stung Treng, Pakse |
 
 ---
 
-## Kết quả thực nghiệm (6 năm Walk-Forward CV, `2021–2026`)
+## Results from six years of walk-forward CV (`2021–2026`)
 
-Mọi ngưỡng cảnh báo lũ (`Q90`, `Q95`) và biên hiệu chỉnh CQR được tính hoàn toàn trên tập huấn luyện/hiệu chỉnh trước mốc purge gap (`horizon` ngày). Chi tiết đầy đủ xem tại [reports/evaluation.md](reports/evaluation.md).
+All flood alert thresholds (`Q90`, `Q95`) and CQR interval adjustments are derived solely from the training and calibration sets before the `horizon`-day purge gap. See [reports/evaluation.md](reports/evaluation.md) for the full results.
 
-### 1. Hiệu năng theo chân trời & đóng góp của tín hiệu thượng nguồn
+### 1. Performance by forecast horizon and contribution of upstream signals
 
-| Lưu vực | Chân trời | Persistence NSE | Local-only NSE | **Spatial NSE** | Spatial KGE | Tỷ trọng Gain thượng nguồn | Q95 Flood F1 | Raw Cov80 → **CQR Cov80** |
+| Basin | Horizon | Persistence NSE | Local-only NSE | **Spatial NSE** | Spatial KGE | Upstream share of gain | Q95 Flood F1 | Raw Cov80 → **CQR Cov80** |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| **Sông Hồng (Hà Nội)** | +1d | 0.969 | 0.965 | **0.974** | 0.937 | 15.4% | 0.890 | 68.0% → **78.2%** |
-| **Sông Hồng (Hà Nội)** | +3d | 0.809 | 0.860 | **0.913** | 0.861 | 82.7% | 0.803 | 57.4% → **77.7%** |
-| **Sông Hồng (Hà Nội)** | +5d | 0.658 | 0.784 | **0.860** | 0.809 | 63.5% | 0.587 | 54.7% → **78.2%** |
-| **Sông Hồng (Hà Nội)** | +7d | 0.544 | 0.738 | **0.828** | 0.781 | 51.8% | 0.447 | 51.6% → **77.5%** |
-| **Sông Cả (Nghệ An)** | +1d | 0.929 | 0.940 | **0.945** | 0.899 | 4.0% | 0.902 | 63.8% → **78.6%** |
-| **Sông Cả (Nghệ An)** | +3d | 0.632 | 0.804 | **0.858** | 0.806 | 30.0% | 0.792 | 55.6% → **77.6%** |
-| **Sông Cả (Nghệ An)** | +5d | 0.358 | 0.732 | **0.847** | 0.811 | 60.1% | 0.728 | 51.6% → **79.7%** |
-| **Sông Cả (Nghệ An)** | +7d | 0.121 | 0.701 | **0.822** | 0.775 | 69.0% | 0.734 | 51.1% → **78.2%** |
-| **Sông Mê Kông (Tân Châu)** | +1d | 0.987 | 0.992 | **0.996** | 0.997 | 22.6% | 0.902 | 67.9% → **79.9%** |
-| **Sông Mê Kông (Tân Châu)** | +3d | 0.931 | 0.948 | **0.968** | 0.983 | 87.4% | 0.733 | 66.5% → **79.8%** |
-| **Sông Mê Kông (Tân Châu)** | +5d | 0.883 | 0.907 | **0.953** | 0.975 | 96.6% | 0.604 | 66.7% → **81.4%** |
-| **Sông Mê Kông (Tân Châu)** | +7d | 0.845 | 0.875 | **0.940** | 0.969 | 96.3% | 0.535 | 64.6% → **82.3%** |
+| **Red River (Hà Nội)** | +1d | 0.969 | 0.965 | **0.974** | 0.937 | 15.4% | 0.890 | 68.0% → **78.2%** |
+| **Red River (Hà Nội)** | +3d | 0.809 | 0.860 | **0.913** | 0.861 | 82.7% | 0.803 | 57.4% → **77.7%** |
+| **Red River (Hà Nội)** | +5d | 0.658 | 0.784 | **0.860** | 0.809 | 63.5% | 0.587 | 54.7% → **78.2%** |
+| **Red River (Hà Nội)** | +7d | 0.544 | 0.738 | **0.828** | 0.781 | 51.8% | 0.447 | 51.6% → **77.5%** |
+| **Cả River (Nghệ An)** | +1d | 0.929 | 0.940 | **0.945** | 0.899 | 4.0% | 0.902 | 63.8% → **78.6%** |
+| **Cả River (Nghệ An)** | +3d | 0.632 | 0.804 | **0.858** | 0.806 | 30.0% | 0.792 | 55.6% → **77.6%** |
+| **Cả River (Nghệ An)** | +5d | 0.358 | 0.732 | **0.847** | 0.811 | 60.1% | 0.728 | 51.6% → **79.7%** |
+| **Cả River (Nghệ An)** | +7d | 0.121 | 0.701 | **0.822** | 0.775 | 69.0% | 0.734 | 51.1% → **78.2%** |
+| **Mekong River (Tân Châu)** | +1d | 0.987 | 0.992 | **0.996** | 0.997 | 22.6% | 0.902 | 67.9% → **79.9%** |
+| **Mekong River (Tân Châu)** | +3d | 0.931 | 0.948 | **0.968** | 0.983 | 87.4% | 0.733 | 66.5% → **79.8%** |
+| **Mekong River (Tân Châu)** | +5d | 0.883 | 0.907 | **0.953** | 0.975 | 96.6% | 0.604 | 66.7% → **81.4%** |
+| **Mekong River (Tân Châu)** | +7d | 0.845 | 0.875 | **0.940** | 0.969 | 96.3% | 0.535 | 64.6% → **82.3%** |
 
-Ở chân trời xa, tín hiệu thượng nguồn quyết định rõ rệt khả năng cảnh báo lũ lớn: tại **Sông Mê Kông (+5d)**, bỏ trạm Kratie và mưa thượng nguồn làm `Q95 Flood F1` rơi từ **0.604** xuống **0.277**; tại **Sông Cả (+7d)**, Persistence sụp xuống NSE `0.121` trong khi mô hình Spatial giữ **`0.822`**.
+Upstream signals are particularly important for flood alerts at longer horizons. For the **Mekong River (+5d)**, removing the Kratie gauge and upstream rainfall drops `Q95 Flood F1` from **0.604** to **0.277**. For the **Cả River (+7d)**, persistence falls to an NSE of `0.121`, while the spatial model retains **`0.822`**.
 
-![So sánh NSE giữa Persistence, Local-only và Spatial LightGBM](reports/figures/horizon_nse_ablation.png)
+![NSE comparison for persistence, local-only LightGBM, and spatial LightGBM](reports/figures/horizon_nse_ablation.png)
 
-### 2. Kiểm chứng đợt lũ lịch sử bão Yagi (tháng 9/2024 — Sông Hồng)
+### 2. Historical validation: Typhoon Yagi flood (September 2024, Red River)
 
-Đỉnh lũ tháng 9/2024 tại Hà Nội đạt **29.511 m³/s** (gấp đôi các năm bình thường `11.000–15.000 m³/s`). Trên tập holdout năm 2024 ở chân trời **+3 ngày**, Persistence giảm xuống NSE `0.719`, còn Spatial LightGBM giữ **`0.850`** (`Q95 F1 = 0.750`, độ phủ CQR `79.5%`).
+The September 2024 flood peaked at **29,511 m³/s** in Hà Nội, roughly twice the typical annual peak of `11,000–15,000 m³/s`. On the 2024 holdout at the **+3-day** horizon, persistence dropped to an NSE of `0.719`, while spatial LightGBM reached **`0.850`** (`Q95 F1 = 0.750`, CQR coverage `79.5%`).
 
-![Biểu đồ lũ bão Yagi tháng 9/2024 tại Sông Hồng](reports/figures/yagi_2024_red_river.png)
+![Red River flooding during Typhoon Yagi in September 2024](reports/figures/yagi_2024_red_river.png)
 
-### 3. Dẫn truyền dòng chảy Mê Kông (Kratie → Tân Châu, +5 ngày)
+### 3. Mekong flow routing (Kratie → Tân Châu, +5 days)
 
-![Dẫn truyền dòng chảy Mê Kông mùa lũ 2024](reports/figures/mekong_2024_routing.png)
+![Mekong flow routing during the 2024 flood season](reports/figures/mekong_2024_routing.png)
 
-### 4. Hiệu chỉnh bất định bằng Split CQR & Đặc trưng dẫn dắt
+### 4. Uncertainty calibration with Split CQR and the most important features
 
-Quantile regression gốc bị thu hẹp mạnh độ phủ khi tăng chân trời dự báo (`51.1%–68.0%` so với mục tiêu `80%`). Áp dụng **Split CQR** trong không gian `log1p` trên 365 ngày hiệu chỉnh gần nhất trước mỗi năm kiểm định đưa độ phủ thực nghiệm về sát **`77.5%–82.3%`** trên toàn bộ 12 tổ hợp lưu vực × chân trời.
+Uncalibrated quantile regression falls well below the `80%` coverage target as the forecast horizon increases (`51.1%–68.0%`). Applying **Split CQR** in `log1p` space to the latest 365 calibration days before each test year brings empirical coverage to **`77.5%–82.3%`** across all 12 basin–horizon combinations.
 
-![Hiệu chỉnh CQR và top đặc trưng quan trọng](reports/figures/cqr_calibration_and_drivers.png)
-
----
-
-## Error Analysis & Hạn chế hiện tại
-
-1. **Đánh đổi giữa `log1p` và raw target ở đỉnh cực đoan chưa từng xuất hiện:** Biến đổi `log1p` cải thiện nhất quán `RelMAE` và `Q95 Flood F1` ở chân trời `+3d` (ví dụ Sông Hồng `0.803` vs `0.763`), nhưng trên năm lũ vượt khung lịch sử như bão Yagi 2024 (`29.511 m³/s`), mô hình cây bị giới hạn ngoại suy ở vùng đỉnh (`KGE = 0.748` so với `0.951` năm 2022). Kết hợp mô hình tuyến tính/vật lý (residual modeling) hoặc trọng số theo cực trị là hướng cải tiến trực tiếp.
-2. **Suy giảm `Q95 F1` ở các năm ít lũ hoặc chân trời `+7d`:** Khi năm kiểm định hầu như không có đỉnh vượt `Q95` lịch sử (ví dụ Sông Hồng năm 2021 đỉnh chỉ `11.614 m³/s` hoặc Mê Kông năm 2023 đỉnh `44.874 m³/s`), chỉ số F1 theo ngưỡng cứng trở nên rất nhạy với vài ngày sai lệch nhỏ quanh ngưỡng.
-3. **Chưa mô hình hóa vận hành xả lũ hồ chứa thủy điện:** Dữ liệu GloFAS phản ánh cân bằng thủy văn tự nhiên nhưng không có lịch đóng/mở cửa xả thực tế của hệ thống hồ chứa thượng nguồn (Sơn La, Hòa Bình, Bản Vẽ, thượng lưu Mê Kông).
-4. **Giả định Perfect-Prog cho lượng mưa trong cửa sổ dự báo `(t, t + h]`:** Lịch sử 2015–2026 dùng mưa tái phân tích ERA5 trong cửa sổ dẫn truyền, trong khi vận hành thực tế dùng mưa dự báo NWP — sai số dự báo mưa lớn sẽ cộng dồn vào sai số đỉnh lũ ở chân trời `+5d / +7d`.
+![CQR calibration and the most important features](reports/figures/cqr_calibration_and_drivers.png)
 
 ---
 
-## Cấu trúc thư mục
+## Error analysis and current limitations
+
+1. **Trade-off between `log1p` and the raw target at unprecedented peaks:** The `log1p` transform consistently improves `RelMAE` and `Q95 Flood F1` at `+3d` (for example, `0.803` vs. `0.763` for Red River `Q95 Flood F1`). However, the tree model has limited ability to extrapolate around peaks outside the historical range, such as Typhoon Yagi in 2024 (`29,511 m³/s`, `KGE = 0.748` versus `0.951` in 2022). Options include combining it with a linear or physical model through residual modeling or weighting extremes more heavily.
+2. **Lower `Q95 F1` in years with few floods or at `+7d`:** When the test year has almost no peaks above the historical `Q95` threshold (for example, the Red River peaked at `11,614 m³/s` in 2021 and the Mekong at `44,874 m³/s` in 2023), a few days of small errors near the hard threshold can have a large effect on F1.
+3. **No explicit modeling of hydroelectric reservoir releases:** GloFAS reflects the natural water balance but does not provide actual release gate schedules for upstream reservoirs (Sơn La, Hòa Bình, Bản Vẽ, and the upper Mekong).
+4. **Perfect-prog assumption for rainfall in the forecast window `(t, t + h]`:** The 2015–2026 backtest uses ERA5 reanalysis rainfall during the routing window, whereas live operation uses numerical weather prediction (NWP) forecasts. Large rainfall forecast errors contribute to flood-peak error at `+5d / +7d`.
+
+---
+
+## Repository layout
 
 ```text
 VN-river-flood/
-├── crawlkit.yaml                   # Cấu hình project cho crawlkit
+├── crawlkit.yaml                   # crawlkit project configuration
 ├── adapters/
-│   ├── river_discharge.py          # Adapter GloFAS 7 trạm dòng chảy (hạ lưu + thượng nguồn)
-│   └── basin_rain.py               # Adapter mưa & ET0 10 điểm thuộc 3 lưu vực
+│   ├── river_discharge.py          # GloFAS adapter for 7 downstream and upstream gauges
+│   └── basin_rain.py               # Rainfall and ET0 adapter for 10 sites across 3 basins
 ├── vn_flood/
-│   ├── config.py                   # Danh mục lưu vực & tọa độ căn khớp lòng sông GloFAS
-│   ├── backfill.py                 # Backfill 12 năm (2015–2026) dùng chính parser adapter
-│   ├── features.py                 # 59 đặc trưng không gian–thời gian (33 local + 26 upstream)
+│   ├── config.py                   # Basin catalog and GloFAS river-channel grid coordinates
+│   ├── backfill.py                 # 12-year backfill (2015–2026) using the adapter parsers
+│   ├── features.py                 # 59 spatiotemporal features (33 local + 26 upstream)
 │   ├── splits.py                   # Annual purged walk-forward CV + calibration slice
 │   ├── metrics.py                  # NSE, KGE, RelMAE, Q90/Q95 Flood F1 & CSI, Coverage
-│   ├── train.py                    # Huấn luyện theo lưu vực, spatial ablation & Split CQR
-│   ├── plots.py                    # Xuất 4 biểu đồ thủy văn & hiệu chỉnh bất định
-│   ├── predict.py                  # Dự báo live +1d..+7d đối chiếu GloFAS & cảnh báo Telegram
+│   ├── train.py                    # Per-basin training, spatial ablation, and Split CQR
+│   ├── plots.py                    # Generates 4 hydrological and uncertainty calibration figures
+│   ├── predict.py                  # Live +1d..+7d forecasts against GloFAS and Telegram alerts
 │   └── cli.py                      # CLI `vnflood`
 ├── reports/                        # evaluation.md, metrics.json, latest_forecast.json, figures/
-├── tests/test_pipeline.py          # Test chống leakage, purge gap, CQR & synthetic E2E
-└── .github/workflows/              # CI (ruff + pytest) & cron crawl hằng ngày
+├── tests/test_pipeline.py          # Leakage, purge-gap, CQR, and synthetic end-to-end tests
+└── .github/workflows/              # CI (ruff + pytest) and daily data collection
 ```

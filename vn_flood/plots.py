@@ -84,7 +84,7 @@ def _plot_yagi_hydrograph(data_dir: Path, out: Path) -> Path | None:
         q95, color="#dc2626", ls="--", lw=1.1, label=f"Basin Q95 Flood ({q95:,.0f} m³/s)"
     )
     ax.set_ylabel("River Discharge (m³/s)")
-    ax.set_title("Sông Hồng (Hà Nội) — Typhoon Yagi Extreme Flood (Sep 2024), +3d Lead Forecast")
+    ax.set_title("Red River (Hà Nội) — Typhoon Yagi Extreme Flood (Sep 2024), +3d Lead Forecast")
     ax.legend(frameon=False, ncol=2, loc="upper right", fontsize=8.5)
     fig.autofmt_xdate()
     p = out / "yagi_2024_red_river.png"
@@ -120,7 +120,7 @@ def _plot_mekong_routing(data_dir: Path, out: Path) -> Path | None:
         label="Upstream Kratie (origin day t)"
     )
     ax.set_ylabel("River Discharge (m³/s)")
-    ax.set_title("Sông Mê Kông (Tân Châu) — 2024 Flood (+5d Forecast & Kratie Routing)")
+    ax.set_title("Mekong River (Tân Châu) — 2024 Flood (+5d Forecast & Kratie Routing)")
     ax.legend(frameon=False, ncol=2, loc="upper left", fontsize=8.5)
     fig.autofmt_xdate()
     p = out / "mekong_2024_routing.png"
