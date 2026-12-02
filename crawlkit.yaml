@@ -1,0 +1,4 @@
+# crawlkit project config for vn-river-flood
+data_dir: data
+adapters_dir: adapters
+run: [river_discharge, basin_rain]

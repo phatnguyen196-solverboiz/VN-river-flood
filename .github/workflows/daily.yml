@@ -1,0 +1,40 @@
+# Daily crawl + river discharge export.
+name: daily-flood-monitor
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 07:00 Vietnam time, daily
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily-flood-monitor
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+      - name: Attach data branch at ./data
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git worktree add data origin/data && git -C data switch -c data
+          else
+            git worktree add --orphan -b data data
+          fi
+      - name: Crawl latest discharge & rainfall via crawlkit
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          crawlkit run --no-raw
+          crawlkit export
+      - name: Commit data branch
+        run: |
+          cd data
+          git add -A
+          git diff --cached --quiet || git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin data
