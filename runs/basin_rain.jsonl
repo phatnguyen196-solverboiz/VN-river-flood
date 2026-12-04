@@ -1,1 +1,2 @@
 {"ts": "2026-12-03T23:52:46+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.64, "pages": 10, "new": 240, "errors": []}
+{"ts": "2026-12-04T13:00:46+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 19.31, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 140, "changed": 100, "warnings": [], "errors": []}
