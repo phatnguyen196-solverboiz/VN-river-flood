@@ -2,3 +2,4 @@
 {"ts": "2026-12-04T13:00:46+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 19.31, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 140, "changed": 100, "warnings": [], "errors": []}
 {"ts": "2026-12-05T06:07:49+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.63, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 131, "changed": 99, "new": 10, "warnings": [], "errors": []}
 {"ts": "2026-12-06T05:55:30+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.64, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 132, "changed": 98, "new": 10, "warnings": [], "errors": []}
+{"ts": "2026-12-07T06:21:13+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.64, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 130, "changed": 100, "new": 10, "warnings": [], "errors": []}
