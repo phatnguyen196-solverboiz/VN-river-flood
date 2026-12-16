@@ -11,3 +11,4 @@
 {"ts": "2026-12-13T11:47:23+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.63, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 131, "changed": 99, "new": 10, "warnings": [], "errors": []}
 {"ts": "2026-12-14T12:33:42+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.63, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 130, "changed": 100, "new": 10, "warnings": [], "errors": []}
 {"ts": "2026-12-15T18:26:13+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.68, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 122, "changed": 98, "new": 20, "warnings": [], "errors": []}
+{"ts": "2026-12-16T11:02:44+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.62, "pages": 10, "not_modified": 0, "parsed": 240, "changed": 146, "unchanged": 94, "warnings": [], "errors": []}
