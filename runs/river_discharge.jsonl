@@ -13,3 +13,4 @@
 {"ts": "2026-12-15T18:26:11+00:00", "adapter": "river_discharge", "ok": true, "duration_s": 2.74, "pages": 7, "not_modified": 0, "parsed": 168, "unchanged": 109, "changed": 52, "new": 7, "warnings": [], "errors": []}
 {"ts": "2026-12-16T11:02:41+00:00", "adapter": "river_discharge", "ok": true, "duration_s": 2.98, "pages": 7, "not_modified": 0, "parsed": 168, "unchanged": 161, "new": 7, "warnings": [], "errors": []}
 {"ts": "2026-12-17T04:43:59+00:00", "adapter": "river_discharge", "ok": true, "duration_s": 2.81, "pages": 7, "not_modified": 0, "parsed": 168, "unchanged": 101, "changed": 60, "new": 7, "warnings": [], "errors": []}
+{"ts": "2026-12-18T03:59:46+00:00", "adapter": "river_discharge", "ok": true, "duration_s": 2.6, "pages": 7, "not_modified": 0, "parsed": 168, "unchanged": 99, "changed": 62, "new": 7, "warnings": [], "errors": []}
