@@ -19,3 +19,4 @@
 {"ts": "2026-12-21T04:02:24+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.67, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 130, "changed": 100, "new": 10, "warnings": [], "errors": []}
 {"ts": "2026-12-22T05:39:07+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.63, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 130, "changed": 100, "new": 10, "warnings": [], "errors": []}
 {"ts": "2026-12-23T04:52:53+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.7, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 131, "changed": 99, "new": 10, "warnings": [], "errors": []}
+{"ts": "2026-12-24T04:57:32+00:00", "adapter": "basin_rain", "ok": true, "duration_s": 3.62, "pages": 10, "not_modified": 0, "parsed": 240, "unchanged": 130, "changed": 100, "new": 10, "warnings": [], "errors": []}
